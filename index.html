@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Americor – Training Videos</title>
+  <style>
+    :root{
+      --blue:#0c4da2;
+      --blue-600:#124f9c;
+      --blue-700:#0b3c78;
+      --bg:#f5f7fb;
+      --text:#0e1726;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --shadow:0 10px 20px rgba(2,20,48,.08), 0 3px 8px rgba(2,20,48,.06);
+      --radius:18px;
+    }
+    html,body{
+      height:100%;
+      background:var(--bg);
+      color:var(--text);
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    .container{
+      max-width:1100px;
+      margin-inline:auto;
+      padding:28px clamp(16px, 3vw, 32px);
+      display:flex; flex-direction:column; align-items:center; gap:22px;
+    }
+    /* Header */
+    .logo{ display:flex; align-items:center; justify-content:center; gap:14px; user-select:none; }
+    .logo img{ width:42px; height:42px; object-fit:contain; }
+    .brand{ font-weight:800; letter-spacing:.03em; font-size:32px; }
+    .title{ font-weight:700; font-size:clamp(20px, 3.6vw, 28px); letter-spacing:.02em; margin:4px 0 0; }
+
+    /* Blue bars */
+    .bar{ width:min(100%, 1000px); background:var(--blue); color:white; text-align:center; border-radius:12px; padding:16px 18px; box-shadow:var(--shadow); font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+
+    /* Main video (YouTube) */
+    .video-wrap{ width:100%; display:flex; justify-content:center; }
+    .hero{
+      width:100%; aspect-ratio:16/9; background:#d9dee8; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+    }
+    .hero iframe{ width:100%; height:100%; border:0; display:block; }
+
+    /* Carousel */
+    .carousel{ width:100%; background:var(--card); border-radius:16px; box-shadow:var(--shadow); padding:16px; position:relative; }
+    .rail{ display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:12px; padding-bottom:8px; }
+    .rail::-webkit-scrollbar{ height:10px; }
+    .rail::-webkit-scrollbar-thumb{ background:#cbd5e1; border-radius:10px; }
+    .card{ flex:0 0 280px; max-width:280px; scroll-snap-align:start; background:linear-gradient(180deg,#535b67,#2c2f36); border-radius:14px; overflow:hidden; box-shadow:0 6px 14px rgba(0,0,0,.08); }
+    .thumb{ display:block; width:100%; aspect-ratio:16/10; border:0; background:#1f2937; position:relative; cursor:pointer; }
+    .thumb:focus-visible{ outline:3px solid var(--blue); outline-offset:2px; }
+    .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .meta{ padding:12px; background:#fff; font-weight:600; text-align:center; color:#111827; }
+
+    /* Carousel arrows */
+    .arrow{
+      position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:999px; border:0; background:white; box-shadow:var(--shadow); display:grid; place-items:center; cursor:pointer; z-index:2;
+    }
+    .arrow:active{ transform:translateY(-50%) scale(.98); }
+    .prev{ left:-10px; }
+    .next{ right:-10px; }
+    .arrow svg{ width:18px; height:18px; }
+
+    .spacer{ height:8px; }
+
+    @media (max-width:640px){
+      .brand{ font-size:26px; }
+      .bar{ border-radius:10px; padding:14px; font-size:14px; }
+      .card{ flex-basis: 76%; max-width: 76%; }
+      .prev{ left:-6px; } .next{ right:-6px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Top logo + title -->
+    <header style="text-align:center">
+      <div class="logo" aria-label="Americor">
+        <img src="logo.jpg" alt="Logo Americor" />
+        <div class="brand">AMERICOR</div>
+      </div>
+      <p class="title" aria-hidden="true">&nbsp;</p>
+    </header>
+
+    <!-- Blue Bar 1 -->
+    <div class="bar">Training Videos</div>
+
+    <!-- Featured Video (YouTube embed) -->
+    <section class="video-wrap">
+      <div class="hero">
+        <!-- Tu video ACH Update -->
+        <iframe
+          id="mainFrame"
+          src="https://www.youtube.com/embed/5WblfG2cHEM?rel=0"
+          title="ACH Update"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Blue Bar 2 -->
+    <div class="bar">Training Videos</div>
+
+    <!-- Carousel -->
+    <section class="carousel" aria-label="Lista de videos">
+      <button class="arrow prev" aria-label="Anterior" type="button" onclick="scrollRail(-1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="arrow next" aria-label="Siguiente" type="button" onclick="scrollRail(1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <div id="rail" class="rail">
+        <!-- Card 1: ACH Update (tu link) -->
+        <article class="card">
+          <button class="thumb" aria-label="ACH Update" data-yt="https://www.youtube.com/watch?v=5WblfG2cHEM" onclick="swapVideo(this)">
+            <img alt="ACH Update" src="https://img.youtube.com/vi/5WblfG2cHEM/hqdefault.jpg" />
+          </button>
+          <div class="meta">ACH Update</div>
+        </article>
+
+        <!-- Card 2: Ejemplo (reemplaza data-yt con tu link) -->
+        <article class="card">
+          <button class="thumb" aria-label="Summons" data-yt="https://www.youtube.com/watch?v=M7lc1UVf-VE" onclick="swapVideo(this)">
+            <img alt="Summons" src="https://img.youtube.com/vi/M7lc1UVf-VE/hqdefault.jpg" />
+          </button>
+          <div class="meta">Summons</div>
+        </article>
+
+        <!-- Card 3: Ejemplo (reemplaza data-yt con tu link) -->
+        <article class="card">
+          <button class="thumb" aria-label="Summons Simulation" data-yt="https://www.youtube.com/watch?v=dQw4w9WgXcQ" onclick="swapVideo(this)">
+            <img alt="Summons Simulation" src="https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg" />
+          </button>
+          <div class="meta">Summons Simulation</div>
+        </article>
+      </div>
+      <div class="spacer"></div>
+    </section>
+  </main>
+
+  <script>
+    // Cambia el video principal por el de la miniatura (YouTube)
+    function swapVideo(btn){
+      const url = btn.getAttribute('data-yt') || '';
+      if(!url) return;
+      const id = extractYouTubeId(url);
+      if(!id) return;
+      const frame = document.getElementById('mainFrame');
+      frame.src = `https://www.youtube.com/embed/${id}?rel=0`;
+      frame.setAttribute('title', btn.getAttribute('aria-label') || 'Video');
+    }
+
+    // Extrae el ID del video desde URLs de YouTube comunes
+    function extractYouTubeId(url){
+      try{
+        const u = new URL(url);
+        if(u.hostname.includes('youtu.be')) return u.pathname.slice(1);
+        if(u.searchParams.get('v')) return u.searchParams.get('v');
+        // /embed/VIDEOID
+        const m = u.pathname.match(/\\/embed\\/([\\w-]{6,})/);
+        return m ? m[1] : null;
+      }catch(e){ return null; }
+    }
+
+    // Scroll suave del carrusel
+    function scrollRail(dir){
+      const rail = document.getElementById('rail');
+      const amount = Math.min(rail.clientWidth * 0.9, 380);
+      rail.scrollBy({ left: dir * amount, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
+
